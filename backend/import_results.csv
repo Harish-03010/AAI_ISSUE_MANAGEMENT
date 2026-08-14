@@ -1,0 +1,13 @@
+emp_id,name,username,dept,role,plainPassword,status
+TECH001,Sathish Kumar N,sathish,IT,Technician,sathish@AAI123,"SKIPPED - duplicate emp_id"
+TECH002,Thangaprabakaran P,thangaprabakaran,IT,Technician,thangaprabakaran@AAI123,"SUCCESS"
+TECH003,Doburaj M,doburaj,IT,Technician,doburaj@AAI123,"SUCCESS"
+TECH004,Sabarivasan S,sabarivasan,IT,Technician,sabarivasan@AAI123,"SUCCESS"
+TECH005,Nithish Kumar R,nithish,IT,Technician,nithish@AAI123,"SUCCESS"
+TECH006,Gobikrishnan R,gobikrishnan,IT,Technician,gobikrishnan@AAI123,"SUCCESS"
+TECH007,Ganeshan B,ganeshan,IT,Technician,ganeshan@AAI123,"SUCCESS"
+TECH008,Ravikanth S,ravikanth,IT,Technician,ravikanth@AAI123,"SUCCESS"
+TECH009,Aravindh S,aravindh,IT,Technician,aravindh@AAI123,"SUCCESS"
+TECH010,Vishal Dasan S,vishal,IT,Technician,vishal@AAI123,"SUCCESS"
+TECH011,VinothKumar V,vinothkumar,IT,Technician,vinothkumar@AAI123,"SUCCESS"
+TECH012,Sarasu M,sarasu,IT,Technician,sarasu@AAI123,"SUCCESS"

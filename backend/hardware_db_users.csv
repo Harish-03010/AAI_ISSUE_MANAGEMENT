@@ -1,0 +1,18 @@
+_id,emp_id,name,dept,username,password,role
+694e3893a9ed4741e3fa19e9,EMP004,Karthik,IT,karthik04,$2b$12$dtYTdxMSBmhsHqRQ5ZLXz.EInYLjoSM3fZs4JYrpwu5.NOqAKu8dC,Admin
+696ccb8174e20e4b6b9cf26e,EMP000,IT_SUPER_ADMIN,IT,IT01,$2b$12$5UftVr/US62fkNMEaVlTkO2VzP.kpJItLniyLxjBjEz6XLMQp71My,SuperAdmin
+6a350943c5ceb64e33483188,TECH013,T. Ramesh,Hardware Support,ramesh01,$2b$12$tGLzpAwwvYsV8OsDbbcwqeVZdjXsHaix34.TcGkI2BEjYk4599c7y,Technician
+6a3510322b0c3f959dd3780c,TECH014,R. Suresh,IT Support,tech01,$2b$12$ikDgPVpakpXf7M3k7tuF/.sRHrgEdD70oPGkbYBLw2SX7kZX4c/OC,Technician
+6a3a1a717428d7de0f5dc525,EMP001,Peter Park,IT,peter,$2b$12$DMDscVrNrhTvVtRtqeQjMO5PA1bg7Me63bUF8qqUPVtLf5RPEaopK,Employee
+,TECH001,Sathish Kumar N,IT,Sathish Kumar N,,Technician
+,TECH002,Thangaprabakaran P,IT,Thangaprabakaran P,,Technician
+,TECH003,Doburaj M,IT,Doburaj M,,Technician
+,TECH004,Sabarivasan S,IT,Sabarivasan S,,Technician
+,TECH005,Nithish Kumar R,IT,Nithish Kumar R,,Technician
+,TECH006,Gobikrishnan R,IT,Gobikrishnan R,,Technician
+,TECH007,Ganeshan B,IT,Ganeshan B,,Technician
+,TECH008,Ravikanth S,IT,Ravikanth S,,Technician
+,TECH009,Aravindh S,IT,Aravindh S,,Technician
+,TECH010,Vishal Dasan S,IT,Vishal Dasan S,,Technician
+,TECH011,VinothKumar V,IT,VinothKumar V,,Technician
+,TECH012,Sarasu M,IT,Sarasu M,,Technician

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- ==========================================
+     ADMIN Request MANAGEMENT PAGE
+     ==========================================
+     Interface for viewing and managing hardware requests/tickets
+     Features: Status updates, filtering, search, ticket details
+========================================== -->
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AAI Hardware Issue Request - Admin Hardware Request Management</title>
+
+    <!-- Cache Control -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/logo.jpeg" type="image/jpeg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="stylesheet" href="../css/custom.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!window.Chart) {
+                const s = document.createElement('script');
+                s.src = '../js/chart.min.js';
+                document.body.appendChild(s);
+            }
+        });
+    </script>
+
+
+    <!-- Theme Config -->
+    <script src="../config.js" defer></script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark font-display antialiased">
+    <script src="../js/Admintickets.js" defer></script>
+    <div class="flex h-screen w-full">
+        <aside
+            class="w-64 h-full flex flex-col bg-card-light dark:bg-slate-800 border-r border-border-light dark:border-slate-700 flex-shrink-0 z-20">
+            <div class="p-6 flex items-center gap-3">
+                <div class="p-2 rounded-lg flex items-center justify-center">
+                    <img src="../assets/logo.jpeg" class="w-10 h-10 object-cover rounded" alt="icon">
+                </div>
+                <div>
+                    <a href="./Ad-dash.html">
+                        <h1 class="text-base font-bold leading-none tracking-tight">AAI Hardware</h1>
+                    </a>
+                    <p class="text-xs text-text-muted-light dark:text-text-muted-dark mt-1">Admin Portal</p>
+                </div>
+            </div>
+            <nav class="flex-1 px-4 py-4 flex flex-col gap-2 overflow-y-auto">
+                <a href="./Ad-dash.html" class="sidebar-link sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">dashboard</span>
+                    <span class="text-sm font-medium">Dashboard</span>
+                </a>
+                <a href="./Ad-ticket.html" class="sidebar-active flex items-center gap-3 px-3 py-2.5 rounded-lg">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">confirmation_number</span>
+                    <span class="text-sm font-medium">Request Management</span>
+                </a>
+                <a href="./Ad-inventory.html" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">inventory_2</span>
+                    <span class="text-sm font-medium">Inventory</span>
+                </a>
+                <div class="my-2 border-t border-border-light dark:border-border-dark"></div>
+                <a href="./Ad-settings.html" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">settings</span>
+                    <span class="text-sm font-medium">Settings</span>
+                </a>
+            </nav>
+            <a href="./Ad-profile_dashboard.html"
+                class="animated-btn border-t border-border-light dark:border-border-dark block">
+                <div
+                    class="flex items-center gap-3 p-2 rounded-lg hover:bg-background-light dark:hover:bg-background-dark cursor-pointer transition-colors">
+                    <div class="relative w-10 h-10 rounded-full overflow-hidden bg-gray-200">
+                        <img id="sidebar-avatar" alt="Admin user profile picture" class="object-cover w-full h-full"
+                            src="https://ui-avatars.com/api/?name=Admin&background=random" />
+                    </div>
+                    <div class="flex flex-col overflow-hidden">
+                        <p id="sidebar-name" class="text-sm font-bold truncate">Loading...</p>
+                        <p id="sidebar-role" class="text-xs text-text-muted-light dark:text-text-muted-dark truncate">
+                            ...</p>
+                    </div>
+                </div>
+            </a>
+        </aside>
+
+        <main
+            class="flex-1 flex flex-col h-screen overflow-y-auto bg-background-light dark:bg-background-dark relative">
+            <header
+                class="h-16 flex items-center justify-between px-6 bg-white dark:bg-slate-800 border-b border-gray-200 dark:border-slate-700 flex-shrink-0">
+                <div class="flex items-center w-full max-w-md"></div>
+                <div class="flex items-center gap-4">
+                    <button id="dateButton"
+                        class="animated-btn flex items-center gap-2 px-3 py-2 rounded-lg bg-background-light dark:bg-slate-700 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-sm font-medium">
+                        <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                        <span id="dateText"></span>
+                    </button>
+                    <button onclick="handleLogout()"
+                        class="animated-btn flex items-center gap-2 px-3 py-2 rounded-lg bg-red-500 hover:bg-red-600 dark:bg-red-500 dark:hover:bg-red-600 text-white text-sm font-medium transition-all">
+                        <span class="material-symbols-outlined text-[18px]">logout</span> Logout
+                    </button>
+                </div>
+            </header>
+
+
+            <div
+                class="px-8 py-8 w-full max-w-[1400px] mx-auto flex-1 bg-slate-100 dark:bg-slate-900 p-6 lg:p-10 flex flex-col gap-6">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex flex-col gap-1">
+                        <h2 class="text-[#0d121b] dark:text-white text-3xl font-extrabold tracking-tight">
+                            <span
+                                class="material-symbols-outlined text-blue-600 align-middle text-[30px]">confirmation_number</span>
+                            Hardware Management
+                        </h2>
+                        <p class="text-[#4c669a] text-base font-medium dark:text-[#94a3b8]">Manage the New Hardware
+                            request
+                            status</p>
+                    </div>
+                    <div>
+                        <button onclick="location.href='Ad-issue.html'"
+                            class="animated-btn px-4 py-2 bg-blue-600 dark:bg-blue-600 hover:bg-blue-600-hover text-white text-sm font-bold rounded-lg glow-blue-600">
+                            Issue Requests
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-2">
+                    <div
+                        class="lg:col-span-2 bg-white dark:bg-[#151c2b] rounded-xl p-5 border border-[#cfd7e7] dark:border-gray-800 shadow-sm">
+                        <h3 class="text-sm font-bold text-[#0d121b] dark:text-white mb-4 uppercase">Requests by
+                            Department</h3>
+                        <div class="relative h-60 w-full">
+                            <canvas id="deptChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white dark:bg-[#151c2b] rounded-xl p-5 border border-[#cfd7e7] dark:border-gray-800 shadow-sm">
+                        <h3 class="text-sm font-bold text-[#0d121b] dark:text-white mb-4 uppercase">Request Status</h3>
+                        <div class="relative h-60 w-full flex justify-center">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white dark:bg-[#151c2b] p-5 rounded-xl border border-[#cfd7e7] dark:border-gray-800 shadow-sm">
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-xs font-bold text-[#4c669a] dark:text-white uppercase">Search
+                            <div class="relative group">
+                                <span
+                                    class="absolute left-3 top-1/2 -translate-y-1/2 text-[#4c669a] material-symbols-outlined text-[20px]">search</span>
+                                <input id="search-input" oninput="loadTickets(1)"
+                                    class="w-full pl-10 pr-4 py-2.5 bg-background-light dark:bg-gray-900 border border-[#cfd7e7] dark:border-gray-700 rounded-lg text-sm text-[#0d121b] dark:text-white focus:ring-2 focus:ring-blue-600 outline-none"
+                                    placeholder="Search by Ticket ID, Employee Name or Asset Name" />
+                            </div>
+                        </label>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-xs font-bold text-[#4c669a] dark:text-white uppercase ">Department
+                            <select id="filter-dept" onchange="loadTickets(1)"
+                                class="w-full pl-3 pr-8 py-2.5 bg-background-light dark:bg-gray-900 border border-[#cfd7e7] dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-blue-600 outline-none cursor-pointer">
+                                <option value="">All Departments</option>
+                            </select>
+
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white dark:bg-[#151c2b] rounded-xl border border-[#cfd7e7] dark:border-gray-800 shadow-sm overflow-hidden flex flex-col flex-1 min-h-[500px]">
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[1000px]">
+                            <thead>
+                                <tr class="bg-gray-50 dark:bg-gray-900 border-b border-[#cfd7e7] dark:border-gray-700">
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-bold text-[#4c669a] dark:text-white uppercase w-[100px] ">
+                                        Request ID</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-bold text-[#4c669a] dark:text-white uppercase w-[150px]">
+                                        Asset</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-bold text-[#4c669a] dark:text-white uppercase w-[120px]">
+                                        Employee</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-bold text-[#4c669a] dark:text-white uppercase w-[100px]">
+                                        Dept</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-bold text-[#4c669a] dark:text-white uppercase w-[80px]">
+                                        Qty</th>
+                                    <th
+                                        class="px-6 py-4 text-left text-xs font-bold text-[#4c669a] dark:text-white uppercase w-[150px]">
+                                        Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ticket-table-body" class="divide-y divide-[#cfd7e7] dark:divide-gray-800">
+                                <tr>
+                                    <td colspan="6" class="px-6 py-8 text-center text-[#4c669a]">Loading tickets...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div
+                        class="flex items-center justify-between px-6 py-4 border-t border-[#cfd7e7] dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50 mt-auto">
+                        <p class="text-sm text-[#4c669a]">Total: <span id="total-results"
+                                class="font-bold text-[#0d121b] dark:text-white">0</span></p>
+                        <div class="flex gap-2">
+                            <button id="prev-btn" onclick="changePage(-1)"
+                                class="px-4 py-2 text-sm font-bold bg-white border border-[#cfd7e7] rounded-lg disabled:opacity-50 dark:bg-gray-800 dark:border-gray-700">Prev</button>
+                            <button id="next-btn" onclick="changePage(1)"
+                                class="px-4 py-2 text-sm font-bold bg-white border border-[#cfd7e7] rounded-lg disabled:opacity-50 dark:bg-gray-800 dark:border-gray-700">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center text-xs text-text-muted-light dark:text-text-muted-dark pb-4">
+                    © 2026 AAI Hardware Issue Request System. All rights reserved.
+                </div>
+            </div>
+
+        </main>
+    </div>
+</body>
+
+</html>

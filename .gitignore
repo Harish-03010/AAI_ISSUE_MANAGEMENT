@@ -1,0 +1,18 @@
+# Node.js dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Logs
+logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large zip archives (already extracted)
+*.zip
+
+# NOTE: data/db/ is intentionally NOT ignored so MongoDB data is included

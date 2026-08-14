@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperAdmin Dashboard | Master Control</title>
+
+    <link rel="icon" href="../assets/logo.jpeg" type="image/jpeg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="stylesheet" href="../css/custom.css">
+
+    <script src="../config.js" defer></script>
+</head>
+
+<body class="bg-bg-light dark:bg-bg-dark text-slate-800 dark:text-white font-display antialiased">
+    <script src="../js/SuperAdminDash.js" defer></script>
+
+    <div class="flex h-screen w-full overflow-hidden">
+
+        <main class="flex-1 flex flex-col h-full overflow-hidden relative">
+
+            <header
+                class="h-16 flex items-center justify-between px-6 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 shrink-0">
+                <div class="p-6 flex items-center gap-3">
+                    <div class="p-2 rounded-lg flex items-center justify-center bg-blue-50 dark:bg-blue-900/20">
+                        <span class="material-symbols-outlined text-primary">admin_panel_settings</span>
+                    </div>
+                    <div>
+                        <h1 class="text-base font-bold leading-none tracking-tight">SuperAdmin</h1>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Master Portal</p>
+                    </div>
+                </div>
+                <div class="relative w-full max-w-xl">
+                    <span
+                        class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 material-symbols-outlined text-[20px]">search</span>
+                    <input id="searchInput" onkeyup="filterTable()"
+                        class="w-full pl-10 pr-4 py-2 rounded-lg bg-slate-100 dark:bg-bg-dark border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-600 focus:outline-none text-sm transition-all"
+                        placeholder="Search users by Name, ID or Username..." type="text" />
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="logout()"
+                        class="flex items-center gap-2 px-3 py-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/30 transition-colors text-sm font-medium">
+                        <span class="material-symbols-outlined text-[18px]">logout</span>
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-6 lg:p-10">
+                <div class="max-w-7xl mx-auto flex flex-col gap-8">
+                    <div>
+                        <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                            Super Admin System Overview
+                        </h2>
+                        <p class="text-slate-500 dark:text-slate-400 mt-1">Manage users, administrators, and roles.</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div
+                            class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-2">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span
+                                    class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400">
+                                    <span class="material-symbols-outlined text-[24px]">group</span>
+                                </span>
+                                <span
+                                    class="ml-auto text-xs font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded-full dark:bg-slate-700 dark:text-slate-300">Total</span>
+                            </div>
+                            <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Accounts</span>
+                            <span id="totalUsers" class="text-3xl font-bold text-slate-900 dark:text-white">0</span>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-2">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span
+                                    class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-yellow-50 text-yellow-600 dark:bg-yellow-900/20 dark:text-yellow-400">
+                                    <span class="material-symbols-outlined text-[24px]">shield_person</span>
+                                </span>
+                            </div>
+                            <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">Administrators</span>
+                            <span id="totalAdmins" class="text-3xl font-bold text-slate-900 dark:text-white">0</span>
+                        </div>
+
+                        <div
+                            class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-2">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span
+                                    class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-green-50 text-green-600 dark:bg-green-900/20 dark:text-green-400">
+                                    <span class="material-symbols-outlined text-[24px]">badge</span>
+                                </span>
+                            </div>
+                            <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">Standard
+                                Employees</span>
+                            <span id="totalEmployees" class="text-3xl font-bold text-slate-900 dark:text-white">0</span>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-2">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span
+                                    class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-purple-50 text-purple-600 dark:bg-purple-900/20 dark:text-purple-400">
+                                    <span class="material-symbols-outlined text-[24px]">build</span>
+                                </span>
+                            </div>
+                            <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">Technicians</span>
+                            <span id="totalTechnicians"
+                                class="text-3xl font-bold text-slate-900 dark:text-white">0</span>
+                        </div>
+                    </div>
+
+
+                    <div
+                        class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
+                        <div
+                            class="p-6 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[24px]">table_view</span>
+                                User Directory
+                            </h3>
+                            <button onclick="fetchUsers()"
+                                class="text-sm font-medium text-blue-600 hover:text-blue-700 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[18px]">refresh</span> Refresh
+                            </button>
+                            <!-- Actions Buttons -->
+                            <div class="flex justify-end mt-4 gap-3">
+                                <button onclick="openAddUserModal()"
+                                    class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-medium shadow-md shadow-blue-500/20 flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-[20px]">person_add</span>
+                                    Add User
+                                </button>
+
+                                <button onclick="openBulkImportModal()"
+                                    class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-medium shadow-md shadow-blue-500/20 flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-[20px]">upload</span>
+                                    Bulk Import
+                                </button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm text-slate-900 dark:text-white">
+                                <thead
+                                    class="bg-slate-50 dark:bg-bg-dark text-xs uppercase font-bold text-slate-500 dark:text-slate-400">
+                                    <tr>
+                                        <th class="px-6 py-4">Emp ID</th>
+                                        <th class="px-6 py-4">Name</th>
+                                        <th class="px-6 py-4">Department</th>
+                                        <th class="px-6 py-4">Username</th>
+                                        <th class="px-6 py-4">Role</th>
+                                        <th class="px-6 py-4 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="userTableBody" class="divide-y divide-slate-200 dark:divide-slate-700">
+                                    <tr>
+                                        <td colspan="6" class="px-6 py-8 text-center text-slate-500">Loading data...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="resetModal"
+        class="hidden fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-2xl w-full max-w-md border border-slate-200 dark:border-slate-700 transform transition-all duration-300 scale-95 opacity-0"
+            id="resetModalContent">
+            <h3 class="text-xl font-bold mb-2">Quick Password Reset</h3>
+            <p id="modalUserText" class="text-sm text-slate-500 mb-6">Updating user credentials</p>
+
+            <div class="relative group flex items-center">
+                <input type="password" id="newPasswordInput"
+                    class="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-bg-dark border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-600 focus:outline-none mb-6"
+                    placeholder="Enter new password">
+                <button
+                    class="absolute right-3.5 inset-y-0 my-auto text-gray-400 hover:text-gray-500 dark:hover:text-gray-300 cursor-pointer flex items-center transition-colors"
+                    type="button" onclick="togglePasswordVisibility(this, 'newPasswordInput')"
+                    aria-label="Toggle password visibility" title="Show/hide password">
+                    <span class="material-symbols-outlined text-[20px]">visibility_off</span>
+                </button>
+            </div>
+
+            <div class="flex gap-3 justify-end">
+                <button onclick="closeResetModal()"
+                    class="px-4 py-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700 font-medium">Cancel</button>
+                <button onclick="submitPasswordReset()"
+                    class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-medium shadow-md shadow-blue-500/20">Update
+                    Password</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editUserModal"
+        class="hidden fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-2xl w-full max-w-lg border border-slate-200 dark:border-slate-700 transform transition-all duration-300 scale-95 opacity-0"
+            id="editUserModalContent">
+            <h3 class="text-xl font-bold mb-2">Edit User Details</h3>
+            <p class="text-sm text-slate-500 mb-6">Update information for this account</p>
+
+            <input type="hidden" id="editUserId">
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Full Name
+                        <input type="text" id="editName"
+                            class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-bg-dark border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-600 focus:outline-none dark:text-white">
+                    </label>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Emp ID
+                            <input type="text" id="editEmpId"
+                                class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-bg-dark border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-600 focus:outline-none dark:text-white">
+                        </label>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Department
+                            <input type="text" id="editDept"
+                                class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-bg-dark border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-600 focus:outline-none dark:text-white">
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Username
+                        <input type="text" id="editUsername"
+                            class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-bg-dark border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-600 focus:outline-none dark:text-white">
+                    </label>
+                </div>
+            </div>
+
+            <div class="flex gap-3 justify-end mt-8">
+                <button onclick="closeEditModal()"
+                    class="px-4 py-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700 font-medium">Cancel</button>
+                <button onclick="submitUserUpdate()"
+                    class="px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-medium shadow-md shadow-blue-500/20">Save
+                    Changes</button>
+            </div>
+        </div>
+    </div>
+    <!-- Add User Modal -->
+    <div id="addUserModal"
+        class="hidden fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-2xl w-full max-w-lg border border-slate-200 dark:border-slate-700 transform transition-all duration-300 scale-95 opacity-0"
+            id="addUserModalContent">
+            <h3 class="text-xl font-bold mb-2">Add New User</h3>
+            <p class="text-sm text-slate-500 mb-6">Fill in details to create a new Employee, Admin, or Technician
+                account.</p>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Full Name
+                        <input type="text" id="addName"
+                            class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-bg-dark border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-600 focus:outline-none dark:text-white">
+                    </label>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Emp ID
+                            <input type="text" id="addEmpId"
+                                class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-bg-dark border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-600 focus:outline-none dark:text-white">
+                        </label>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Department
+                            <input type="text" id="addDept"
+                                class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-bg-dark border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-600 focus:outline-none dark:text-white">
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Username
+                        <input type="text" id="addUsername"
+                            class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-bg-dark border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-600 focus:outline-none dark:text-white">
+                    </label>
+                </div>
+                <div class="relative group">
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Password
+                        <input type="password" id="addPassword"
+                            class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-bg-dark border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-600 focus:outline-none dark:text-white">
+                        <button type="button"
+                            class="absolute right-3.5 top-9 -translate-y-1/2 text-gray-400 hover:text-gray-500 dark:hover:text-gray-300 cursor-pointer flex items-center transition-colors"
+                            onclick="togglePasswordVisibility(this, 'addPassword')"
+                            aria-label="Toggle password visibility" title="Show/hide password">
+                            <span class="material-symbols-outlined text-[20px]">visibility_off</span>
+                        </button>
+                    </label>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Role
+                        <select id="addRole"
+                            class="w-full px-4 py-2 rounded-lg bg-slate-50 dark:bg-bg-dark border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-600 focus:outline-none dark:text-white">
+
+                            <option value="Employee">Employee</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Technician">Technician</option>
+
+                        </select>
+                    </label>
+                </div>
+            </div>
+            <div class="flex gap-3 justify-end mt-8">
+                <button onclick="closeAddUserModal()"
+                    class="px-4 py-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700 font-medium">Cancel</button>
+                <button onclick="submitAddUser()"
+                    class="px-4 py-2 rounded-lg bg-green-600 text-white hover:bg-green-700 font-medium shadow-md shadow-green-500/20">Add
+                    User</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Users Modal -->
+    <div id="importUsersModal"
+        class="hidden fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-2xl w-full max-w-lg border border-slate-200 dark:border-slate-700 transform transition-all duration-300 scale-95 opacity-0"
+            id="importUsersModalContent">
+            <h3 class="text-xl font-bold mb-2">Import Users in Bulk</h3>
+            <p class="text-sm text-slate-500 mb-6">Upload an Excel (.xlsx) or CSV (.csv) file containing employee
+                details.</p>
+
+            <!-- Expected Columns Reference -->
+            <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl mb-6 text-xs text-blue-800 dark:text-blue-200">
+                <p class="font-bold mb-2 flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">info</span>
+                    Expected File Structure
+                </p>
+                <p class="mb-2">Your sheet must contain the following headers:</p>
+                <div class="grid grid-cols-3 gap-2 font-semibold font-mono text-center mb-2">
+                    <span class="bg-blue-100 dark:bg-blue-900/40 p-1 rounded">Employee ID</span>
+                    <span class="bg-blue-100 dark:bg-blue-900/40 p-1 rounded">Employee Name</span>
+                    <span class="bg-blue-100 dark:bg-blue-900/40 p-1 rounded">Department</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 font-semibold font-mono text-center">
+                    <span class="bg-blue-100 dark:bg-blue-900/40 p-1 rounded">Username</span>
+                    <span class="bg-blue-100 dark:bg-blue-900/40 p-1 rounded">Password</span>
+                    <span class="bg-blue-100 dark:bg-blue-900/40 p-1 rounded">Role</span>
+                </div>
+                <p class="mt-3 text-slate-500 dark:text-slate-400 italic">Note: Role defaults to "Employee". If password
+                    is empty, it defaults to "password123".</p>
+            </div>
+
+            <!-- File Upload Dropzone -->
+            <div class="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer hover:border-blue-500 dark:hover:border-blue-400 transition-colors"
+                id="dropzone" onclick="document.getElementById('importFileInput').click()">
+                <span class="material-symbols-outlined text-[48px] text-slate-400">upload_file</span>
+                <p class="text-sm font-semibold" id="fileNameDisplay">Drag and drop your file here, or browse</p>
+                <p class="text-xs text-slate-400">Supports .xlsx, .xls, .csv</p>
+                <input type="file" id="importFileInput" accept=".xlsx,.xls,.csv" class="hidden"
+                    onchange="handleFileSelect(event)">
+            </div>
+
+            <!-- Import Status/Logs Area -->
+            <div id="importResults"
+                class="hidden mt-6 max-h-40 overflow-y-auto bg-slate-50 dark:bg-bg-dark p-4 rounded-xl text-xs space-y-2 border border-slate-100 dark:border-slate-700">
+                <!-- Status logs will go here -->
+            </div>
+
+            <!-- Actions -->
+            <div class="flex gap-3 justify-end mt-8">
+                <button onclick="closeImportModal()"
+                    class="px-4 py-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700 font-medium">Cancel</button>
+                <button id="startImportBtn" onclick="submitImport()" disabled
+                    class="px-4 py-2 rounded-lg bg-blue-600 text-white opacity-50 cursor-not-allowed font-medium shadow-md shadow-blue-500/20 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+                    Start Import
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Bulk Import Modal -->
+    <div id="bulkImportModal"
+        class="hidden fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-2xl w-full max-w-2xl border border-slate-200 dark:border-slate-700"
+            id="bulkImportModalContent">
+
+            <!-- Header -->
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xl font-bold text-slate-800 dark:text-white">Bulk Import Users</h3>
+                <button onclick="closeBulkImportModal()"
+                    class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <p class="text-sm text-slate-500 mb-5">Upload a CSV or Excel file. Required columns:
+                <code
+                    class="bg-slate-100 dark:bg-slate-700 px-1 rounded text-xs">emp_id, name, username, dept, role</code>
+            </p>
+
+            <!-- Password note -->
+            <div
+                class="bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-700 rounded-lg px-4 py-3 mb-5 text-sm text-blue-700 dark:text-blue-300 flex gap-2">
+                <span class="material-symbols-outlined text-[18px] mt-0.5">info</span>
+                <span>Passwords are auto-generated as <strong>username@AAI123</strong> and securely
+                    bcrypt-hashed.</span>
+            </div>
+
+            <!-- File upload area -->
+            <div id="dropZone"
+                class="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-8 text-center cursor-pointer hover:border-blue-400 transition-colors mb-5"
+                onclick="document.getElementById('bulkFileInput').click()"
+                ondragover="event.preventDefault(); this.classList.add('border-blue-400')"
+                ondragleave="this.classList.remove('border-blue-400')" ondrop="handleFileDrop(event)">
+                <span class="material-symbols-outlined text-4xl text-slate-400 mb-2 block">cloud_upload</span>
+                <p class="text-sm text-slate-500">Click to browse or drag & drop</p>
+                <p class="text-xs text-slate-400 mt-1">CSV, XLSX, XLS — max 5MB</p>
+                <input type="file" id="bulkFileInput" class="hidden" accept=".csv,.xlsx,.xls"
+                    onchange="handleFileSelect(this)">
+            </div>
+
+            <!-- Selected file name -->
+            <div id="selectedFileName"
+                class="hidden text-sm text-slate-600 dark:text-slate-300 mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-emerald-500">attach_file</span>
+                <span id="fileNameText"></span>
+            </div>
+
+            <!-- Results area (shown after import) -->
+            <div id="bulkImportResults" class="hidden">
+                <!-- Summary pills -->
+                <div class="flex gap-3 mb-4">
+                    <span
+                        class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 text-sm font-medium">
+                        ✅ <span id="importedCount">0</span> Imported
+                    </span>
+                    <span
+                        class="px-3 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 text-sm font-medium">
+                        ⚠️ <span id="skippedCount">0</span> Skipped
+                    </span>
+                </div>
+
+                <!-- Imported users table with passwords -->
+                <div id="importedTableWrapper" class="hidden">
+                    <p class="text-xs font-bold uppercase text-slate-500 mb-2">Imported Users & Generated Passwords</p>
+                    <div class="overflow-y-auto max-h-48 rounded-lg border border-slate-200 dark:border-slate-700">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-slate-50 dark:bg-slate-900 text-slate-500 uppercase sticky top-0">
+                                <tr>
+                                    <th class="px-3 py-2">Emp ID</th>
+                                    <th class="px-3 py-2">Name</th>
+                                    <th class="px-3 py-2">Username</th>
+                                    <th class="px-3 py-2">Role</th>
+                                    <th class="px-3 py-2">Password</th>
+                                </tr>
+                            </thead>
+                            <tbody id="importedTableBody"
+                                class="divide-y divide-slate-100 dark:divide-slate-700 dark:text-white">
+                            </tbody>
+                        </table>
+                    </div>
+                    <button onclick="downloadImportedCSV()"
+                        class="mt-3 text-sm text-blue-600 hover:underline flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[16px]">download</span>
+                        Download passwords as CSV
+                    </button>
+                </div>
+
+                <!-- Skipped users -->
+                <div id="skippedTableWrapper" class="hidden mt-3">
+                    <p class="text-xs font-bold uppercase text-slate-500 mb-2">Skipped Rows</p>
+                    <div class="overflow-y-auto max-h-32 rounded-lg border border-amber-200 dark:border-amber-700">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-amber-50 dark:bg-amber-900/30 text-amber-700 uppercase sticky top-0">
+                                <tr>
+                                    <th class="px-3 py-2">Emp ID</th>
+                                    <th class="px-3 py-2">Username</th>
+                                    <th class="px-3 py-2">Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody id="skippedTableBody"
+                                class="divide-y divide-amber-100 dark:divide-amber-900/20 dark:text-white">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer buttons -->
+            <div class="flex gap-3 justify-end mt-6">
+                <button onclick="closeBulkImportModal()"
+                    class="px-4 py-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700 font-medium">
+                    Close
+                </button>
+                <button onclick="submitBulkImport()" id="bulkImportBtn"
+                    class="px-4 py-2 rounded-lg bg-green-600 text-white hover:bg-green-700 font-medium shadow-md shadow-green-500/20 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[20px]">upload</span>
+                    Bulk Import
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

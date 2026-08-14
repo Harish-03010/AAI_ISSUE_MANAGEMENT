@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- ==========================================
+     TRACK REQUESTS PAGE
+     ==========================================
+     Interface for users to track their submitted requests
+     Features: Request status viewing, filtering, search, timeline
+========================================== -->
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AAI Hardware Issue - User Issue Request</title>
+
+    <!-- Cache Control -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="../assets/logo.jpeg" type="image/jpeg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="stylesheet" href="../css/custom.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!window.Chart) {
+                const s = document.createElement('script');
+                s.src = '../js/chart.min.js';
+                document.body.appendChild(s);
+            }
+        });
+    </script>
+
+    <!-- Theme Config -->
+    <script src="../config.js" defer></script>
+
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark font-display antialiased overflow-hidden">
+
+    <script src="../js/user_issue.js" defer></script>
+    <div class="flex h-screen w-full">
+
+        <aside
+            class="w-64 h-full flex flex-col bg-card-light dark:bg-slate-800 border-r border-border-light dark:border-slate-700 flex-shrink-0 z-20">
+            <div class="p-6 flex items-center gap-3">
+                <div class="p-2 rounded-lg flex items-center justify-center">
+                    <img src="../assets/logo.jpeg" class="w-10 h-10 object-cover rounded" alt="icon">
+                </div>
+                <div>
+                    <a href="./user_dash.html">
+                        <h1 class="text-base font-bold leading-none tracking-tight">AAI Hardware</h1>
+                    </a>
+                    <p class="text-xs text-text-muted-light dark:text-text-muted-dark mt-1">User Portal</p>
+                </div>
+            </div>
+            <nav class="flex-1 px-4 py-4 flex flex-col gap-2 overflow-y-auto">
+                <a href="./user_dash.html"
+                    class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-muted-light dark:text-text-muted-dark hover:bg-background-light dark:hover:bg-gray-800 transition-colors">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">dashboard</span>
+                    <span class="text-sm font-medium">Dashboard</span>
+                </a>
+                <a href="./MyRequest.html"
+                    class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-muted-light dark:text-text-muted-dark hover:bg-background-light dark:hover:bg-gray-800 transition-colors">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">assignment</span>
+                    <span class="text-sm font-medium">Hardware Requests</span>
+                </a>
+                <a href="./user_issue.html"
+                    class="sidebar-link sidebar-active flex items-center gap-3 px-3 py-2.5 rounded-lg">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">build</span>
+                    <span class="text-sm font-medium">Issue Requests</span>
+                </a>
+                <div class="my-2 border-t border-border-light dark:border-border-dark"></div>
+                <a href="./Settings.html"
+                    class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-muted-light dark:text-text-muted-dark hover:bg-background-light dark:hover:bg-gray-800 transition-colors">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">settings</span>
+                    <span class="text-sm font-medium">Settings</span>
+                </a>
+            </nav>
+            <a href="./profile_dashboard.html"
+                class="animated-btn gap-4 border-t border-border-light dark:border-border-dark block">
+                <div
+                    class="flex items-center gap-3 p-4 rounded-lg hover:bg-background-light dark:hover:bg-background-dark cursor-pointer transition-colors">
+                    <div id="sidebar-avatar"
+                        class="w-10 h-10 rounded-full bg-cover bg-center border border-gray-200 dark:border-gray-700"
+                        style="background-image: url('https://ui-avatars.com/api/?name=User&background=random');">
+                    </div>
+                    <div class="flex flex-col flex-1 min-w-0">
+                        <p id="sidebar-name"
+                            class="text-sm font-bold text-text-main-light dark:text-text-main-dark truncate">
+                            Loading...</p>
+                        <p id="sidebar-id" class="text-xs text-text-muted-light dark:text-text-muted-dark truncate">
+                            ...</p>
+                    </div>
+                </div>
+            </a>
+        </aside>
+
+        <main class="flex-1 flex flex-col relative z-0 h-full overflow-hidden">
+
+            <header
+                class="h-16 flex items-center justify-between px-6 bg-card-light dark:bg-slate-800 border-b border-border-light dark:border-slate-700 flex-shrink-0">
+                <div class="flex items-center gap-2 text-text-muted-light dark:text-text-muted-dark text-sm">
+                    <a href="./user_dash.html"
+                        class="material-symbols-outlined text-[24px] hover:text-blue-600 transition-colors">home</a>
+                    <span>/</span>
+                    <a href="./user_issue.html" class="text-text-main-light dark:text-text-main-dark font-medium">Issue
+                        Requests</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button id="ToggleBtn"
+                        class="animated-btn flex items-center gap-2 px-3 py-2 rounded-lg bg-background-light dark:bg-slate-900 text-text-main-light dark:text-text-main-dark hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-sm font-medium">
+                        <span class="material-symbols-outlined text-[18px]">dark_mode</span>
+                        <span id="themeText"></span>
+                    </button>
+                    <button id="dateButton"
+                        class="animated-btn flex items-center gap-2 px-3 py-2 rounded-lg bg-background-light dark:bg-slate-900 text-text-main-light dark:text-text-main-dark hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-sm font-medium">
+                        <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                        <span id="dateText"> Loading</span>
+                    </button>
+                    <button onclick="handleLogout()"
+                        class="animated-btn flex items-center gap-2 px-3 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white text-sm font-medium transition-all">
+                        <span class="material-symbols-outlined text-[18px]">logout</span>
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <main
+                class="flex-1 flex flex-col items-center py-8 px-4 sm:px-10 lg:px-40 gap-8 w-full max-w-[1440px] mx-auto overflow-y-auto dark:bg-slate-900">
+                <section class="w-full max-w-[960px] flex flex-col gap-6">
+                    <div class="flex flex-col gap-2 text-center items-center">
+                        <h1
+                            class="text-[#0d121b] dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">
+                            <span class="material-symbols-outlined align-middle text-[36px] md:text-[48px]">build</span>
+                            Issue Requests
+                        </h1>
+                        <p class="text-[#4c669a] dark:text-gray-400 text-base font-normal leading-normal max-w-2xl">
+                            Monitor and manage your hardware Issue Requests with ease.
+                        </p>
+                    </div>
+                </section>
+                <section class="w-full flex flex-col gap-6">
+                    <div
+                        class="bg-white dark:bg-[#1a202c] rounded-xl shadow-sm border border-[#e7ebf3] dark:border-[#2a3441] overflow-hidden flex flex-col">
+                        <div
+                            class="px-6 py-4 border-b border-[#e7ebf3] dark:border-[#2a3441] flex flex-wrap items-center justify-between gap-4 bg-[#f8f9fc] dark:bg-[#1f2937]/50">
+                            <h3 class="text-lg font-bold text-[#0d121b] dark:text-white">Issue Requests</h3>
+                            <div class="flex items-center gap-3">
+                                <select id="status-filter" onchange="handleStatusFilter()"
+                                    class="px-3 py-2 bg-white dark:bg-[#2d3748] border border-[#e7ebf3] dark:border-[#4a5568] rounded-lg text-sm font-medium text-[#4c669a] dark:text-gray-300 hover:text-blue-600 dark:hover:text-white transition-colors cursor-pointer">
+                                    <option value="All">All Statuses</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr
+                                        class="border-b border-[#e7ebf3] dark:border-[#2a3441] text-xs font-semibold text-[#4c669a] dark:text-gray-400 uppercase tracking-wider bg-[#f8f9fc] dark:bg-[#1f2937]">
+                                        <th class="px-6 py-4">Asset</th>
+                                        <th class="px-6 py-4">Category</th>
+                                        <th class="px-6 py-4">Issue</th>
+                                        <th class="px-6 py-4">Description</th>
+                                        <th class="px-6 py-4">Priority</th>
+                                        <th class="px-6 py-4">Technician</th>
+                                        <th class="px-6 py-4">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="track-table-body"
+                                    class="divide-y divide-[#e7ebf3] dark:divide-[#2a3441] text-sm text-[#0d121b] dark:text-white">
+                                    <tr>
+                                        <td colspan="8" class="px-6 py-8 text-center">
+                                            <div class="flex justify-center items-center gap-2">
+                                                <div class="loader"></div>
+                                                <span class="text-sm text-[#4c669a]">Loading tracking data...</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div
+                            class="px-6 py-4 border-t border-[#e7ebf3] dark:border-[#2a3441] flex flex-col sm:flex-row items-center justify-between gap-4 bg-white dark:bg-[#1a202c]">
+                            <span class="text-sm text-[#4c669a] dark:text-gray-400">
+                                Showing <span id="page-start" class="font-bold text-[#0d121b] dark:text-white">0</span>
+                                to <span id="page-end" class="font-bold text-[#0d121b] dark:text-white">0</span> of
+                                <span id="total-items" class="font-bold text-[#0d121b] dark:text-white">0</span>
+                                requests
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="changePage(-1)" id="prev-btn"
+                                    class="size-8 flex items-center justify-center rounded-lg border border-[#e7ebf3] dark:border-[#2a3441] text-[#9ca3af] hover:bg-[#f8f9fc] dark:hover:bg-[#2d3748] disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <span class="material-symbols-outlined text-sm">chevron_left</span>
+                                </button>
+                                <span id="current-page-num" class="text-sm font-bold text-blue-600 px-2">1</span>
+                                <button onclick="changePage(1)" id="next-btn"
+                                    class="size-8 flex items-center justify-center rounded-lg border border-[#e7ebf3] dark:border-[#2a3441] text-[#4c669a] dark:text-gray-300 hover:bg-[#f8f9fc] dark:hover:bg-[#2d3748] transition-colors">
+                                    <span class="material-symbols-outlined text-sm">chevron_right</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+            <div class="mt-8 text-center text-xs text-text-muted-light dark:text-text-muted-dark pb-4">
+                © 2026 AAI Hardware Issue System. All rights reserved.
+            </div>
+        </main>
+    </div>
+
+<!-- Issue Detail Modal -->
+<div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+    <div class="bg-white dark:bg-slate-800 w-full max-w-lg rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-700 flex flex-col overflow-hidden ring-1 ring-black/5">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between px-6 py-5 border-b border-gray-200 dark:border-slate-700">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-blue-600 text-[22px]">info</span>
+                <h3 class="text-lg font-bold text-[#0d121b] dark:text-white">Issue Request Details</h3>
+            </div>
+            <button onclick="closeModal()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-6 overflow-y-auto max-h-[70vh] space-y-4">
+            <div class="bg-gray-50 dark:bg-gray-900 rounded-xl p-4 grid grid-cols-2 gap-3 text-sm border border-gray-100 dark:border-slate-700/50">
+                <div>
+                    <p class="text-xs text-text-muted-light dark:text-text-muted-dark uppercase font-semibold mb-0.5">Request ID</p>
+                    <p id="modal-req-id" class="font-bold text-[#0d121b] dark:text-white"></p>
+                </div>
+                <div>
+                    <p class="text-xs text-text-muted-light dark:text-text-muted-dark uppercase font-semibold mb-0.5">Location</p>
+                    <p id="modal-location" class="font-medium text-[#0d121b] dark:text-white"></p>
+                </div>
+                <div>
+                    <p class="text-xs text-text-muted-light dark:text-text-muted-dark uppercase font-semibold mb-0.5">Issue Type</p>
+                    <p id="modal-issue" class="font-medium text-[#0d121b] dark:text-white"></p>
+                </div>
+                <div>
+                    <p class="text-xs text-text-muted-light dark:text-text-muted-dark uppercase font-semibold mb-0.5">Priority</p>
+                    <p id="modal-priority" class="font-medium text-[#0d121b] dark:text-white"></p>
+                </div>
+                <div>
+                    <p class="text-xs text-text-muted-light dark:text-text-muted-dark uppercase font-semibold mb-0.5">Assigned Technician</p>
+                    <p id="modal-tech" class="font-medium text-[#0d121b] dark:text-white"></p>
+                </div>
+                <div>
+                    <p class="text-xs text-text-muted-light dark:text-text-muted-dark uppercase font-semibold mb-0.5">Current Status</p>
+                    <p id="modal-status" class="font-bold"></p>
+                </div>
+                <div class="col-span-2">
+                    <p class="text-xs text-text-muted-light dark:text-text-muted-dark uppercase font-semibold mb-0.5">Description</p>
+                    <p id="modal-desc" class="font-medium text-[#0d121b] dark:text-white text-xs"></p>
+                </div>
+                <div class="col-span-2">
+                    <p class="text-xs text-text-muted-light dark:text-text-muted-dark uppercase font-semibold mb-0.5">Technician Remarks</p>
+                    <p id="modal-remarks" class="font-medium text-[#0d121b] dark:text-white text-xs italic">—</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-6 py-4 border-t border-gray-200 dark:border-slate-700 flex justify-end bg-gray-50 dark:bg-slate-800/50">
+            <button onclick="closeModal()" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition-all">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

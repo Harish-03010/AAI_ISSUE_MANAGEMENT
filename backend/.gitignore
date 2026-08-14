@@ -1,0 +1,18 @@
+# Node.js dependencies
+node_modules/
+
+# Environment variables
+# .env  ← intentionally included so DB URI config is preserved for setup
+
+# Logs
+logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large zip archives
+*.zip
+
+# NOTE: data/db/ is intentionally NOT ignored (MongoDB data included in commit)
